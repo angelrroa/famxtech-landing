@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAMXTECH S.A.S — Soluciones Tecnológicas</title>
+    <meta name="description" content="FAMXTECH S.A.S — Soluciones tecnológicas que transforman. Desarrollo web, apps móviles, cloud, ciberseguridad, IA y soporte técnico.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                FAM<span class="nav-logo-x">X</span>TECH
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#valores">Por Qué</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <a href="https://wa.me/573105880616" target="_blank" rel="noopener" class="nav-cta">Hablemos</a>
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== GLOBAL BACKGROUND EFFECTS ========== -->
+    <canvas id="particles-canvas" class="global-particles"></canvas>
+    <div class="global-grid-bg"></div>
+    <div class="global-radial"></div>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="fox-container">
+                <svg id="fox-svg" class="fox-svg" width="320" height="320" viewBox="0 0 500 490" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="fg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2563EB"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                        <linearGradient id="fg2" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#06B6D4"/>
+                            <stop offset="100%" stop-color="#2563EB"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Group 1: Ears - fly from top -->
+                    <polygon class="fox-ear" data-group="ears" points="105,215 178,42 228,205" fill="#1D4ED8"/>
+                    <polygon class="fox-ear" data-group="ears" points="138,200 178,72 210,200" fill="#3B82F6"/>
+                    <polygon class="fox-ear" data-group="ears" points="395,215 322,42 272,205" fill="#1D4ED8"/>
+                    <polygon class="fox-ear" data-group="ears" points="362,200 322,72 290,200" fill="#3B82F6"/>
+                    <!-- Group 2: Face structure - converge from scattered -->
+                    <polygon class="fox-face" data-group="face" points="178,195 250,178 322,195 250,238" fill="#2563EB"/>
+                    <polygon class="fox-face" data-group="face" points="105,215 178,195 250,238 145,282" fill="#1E6FD9"/>
+                    <polygon class="fox-face" data-group="face" points="395,215 322,195 250,238 355,282" fill="#1E6FD9"/>
+                    <polygon class="fox-face" data-group="face" points="145,282 250,238 218,340 100,312" fill="#2563EB"/>
+                    <polygon class="fox-face" data-group="face" points="355,282 250,238 282,340 400,312" fill="#2563EB"/>
+                    <polygon class="fox-face" data-group="face" points="100,312 218,340 250,435" fill="#0EA5E9"/>
+                    <polygon class="fox-face" data-group="face" points="400,312 282,340 250,435" fill="#0EA5E9"/>
+                    <!-- Group 3: Cheeks/snout - assemble from center -->
+                    <polygon class="fox-cheek" data-group="cheeks" points="218,340 250,435 282,340 250,308" fill="#38BDF8"/>
+                    <polygon class="fox-cheek" data-group="cheeks" points="135,268 198,252 208,332 122,300" fill="rgba(255,255,255,.1)"/>
+                    <polygon class="fox-cheek" data-group="cheeks" points="365,268 302,252 292,332 378,300" fill="rgba(255,255,255,.1)"/>
+                    <polygon class="fox-cheek" data-group="cheeks" points="228,258 250,248 272,258 250,305" fill="rgba(255,255,255,.07)"/>
+                    <!-- Group 4: Eyes - scaleY 0→1 -->
+                    <g class="fox-eye fox-eye-left" data-group="eyes">
+                        <polygon points="178,262 208,245 208,278" fill="#E0E7FF"/>
+                        <polygon points="186,262 204,250 204,274" fill="white"/>
+                        <circle class="fox-pupil fox-pupil-left" cx="196" cy="262" r="6.5" fill="#0B1628" data-cx="196" data-cy="262"/>
+                        <circle class="fox-shine fox-shine-left" cx="199" cy="259" r="2.5" fill="white" data-cx="199" data-cy="259"/>
+                    </g>
+                    <g class="fox-eye fox-eye-right" data-group="eyes">
+                        <polygon points="322,262 292,245 292,278" fill="#E0E7FF"/>
+                        <polygon points="314,262 296,250 296,274" fill="white"/>
+                        <circle class="fox-pupil fox-pupil-right" cx="304" cy="262" r="6.5" fill="#0B1628" data-cx="304" data-cy="262"/>
+                        <circle class="fox-shine fox-shine-right" cx="301" cy="259" r="2.5" fill="white" data-cx="301" data-cy="259"/>
+                    </g>
+                    <!-- Blush -->
+                    <circle class="fox-blush" data-group="cheeks" cx="165" cy="298" r="15" fill="rgba(37,99,235,.08)"/>
+                    <circle class="fox-blush" data-group="cheeks" cx="335" cy="298" r="15" fill="rgba(6,182,212,.08)"/>
+                    <!-- Group 5: Nose and smile - fade in -->
+                    <path class="fox-nose" data-group="nose" d="M234,362 Q250,348 266,362 Q250,380 234,362" fill="#0B1628"/>
+                    <ellipse class="fox-nose" data-group="nose" cx="247" cy="358" rx="5" ry="3" fill="rgba(255,255,255,.2)"/>
+                    <path class="fox-smile" data-group="nose" d="M230,388 Q250,412 270,388" stroke="#0B1628" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                    <!-- Whisker dots -->
+                    <circle class="fox-whisker" data-group="nose" cx="155" cy="335" r="2.5" fill="rgba(255,255,255,.15)"/>
+                    <circle class="fox-whisker" data-group="nose" cx="140" cy="325" r="2" fill="rgba(255,255,255,.1)"/>
+                    <circle class="fox-whisker" data-group="nose" cx="345" cy="335" r="2.5" fill="rgba(255,255,255,.15)"/>
+                    <circle class="fox-whisker" data-group="nose" cx="360" cy="325" r="2" fill="rgba(255,255,255,.1)"/>
+                </svg>
+            </div>
+
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="hero-fam">FAM</span>
+                    <span class="hero-x">X</span>
+                    <span class="hero-tech">TECH</span>
+                </h1>
+                <p class="hero-subtitle">Soluciones Tecnológicas</p>
+                <a href="#contacto" class="hero-cta">
+                    <span>Comienza tu proyecto</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ========== NOSOTROS ========== -->
+    <div class="divider"></div>
+    <section class="section" id="nosotros">
+        <span class="section-label">Nuestra Historia</span>
+        <h2 class="section-title">Somos <span class="gradient-text">FAMXTECH</span></h2>
+        <p class="section-desc">
+            Nacimos en <strong>Santander, Colombia</strong> — tierra de gente echada pa' lante, con carácter, con ganas de comerse el mundo. <strong>FAMXTECH</strong> es la fusión entre lo más humano — la <strong>familia (FAM)</strong> — y lo más transformador — la <strong>tecnología (TECH)</strong>. La <strong>X</strong> es el puente que conecta ambos mundos: innovación con cercanía, soluciones digitales con trato real.
+        </p>
+        <p class="section-desc">
+            Somos una empresa joven con hambre de demostrar que desde Santander se puede hacer tecnología de clase mundial. No prometemos números inflados — prometemos trabajo duro, honestidad y soluciones que realmente funcionan. Aquí cada cliente es familia, y cada proyecto lo tratamos como si fuera nuestro propio negocio.
+        </p>
+
+        <div class="brand-story">
+            <div class="brand-card">
+                <div class="brand-icon brand-icon--blue">FAM</div>
+                <h3>Familia</h3>
+                <p>Somos santandereanos de corazón. Aquí las cosas se hacen con verraquera, de frente y con la mano tendida. Cada cliente entra a nuestra familia.</p>
+            </div>
+            <div class="brand-card brand-card--x">
+                <div class="brand-icon brand-icon--gradient">X</div>
+                <h3>Conexión</h3>
+                <p>La X multiplica posibilidades. Es el cruce entre tu visión de negocio y nuestra capacidad técnica para hacerla realidad.</p>
+            </div>
+            <div class="brand-card">
+                <div class="brand-icon brand-icon--teal">TECH</div>
+                <h3>Tecnología</h3>
+                <p>Dominamos las herramientas más modernas del mercado. Innovación ágil, código limpio y soluciones que escalan con tu negocio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICIOS ========== -->
+    <div class="divider"></div>
+    <section class="section" id="servicios">
+        <span class="section-label">Lo que hacemos</span>
+        <h2 class="section-title">Nuestros <span class="gradient-text">Servicios</span></h2>
+        <p class="section-desc">Soluciones integrales de tecnología diseñadas para impulsar tu negocio al siguiente nivel.</p>
+
+        <div class="services-grid">
+            <div class="service-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+                <div class="service-icon service-icon--blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </div>
+                <h3>Desarrollo Web</h3>
+                <p>Sitios y aplicaciones web modernas, rápidas y escalables con las últimas tecnologías.</p>
+            </div>
+            <div class="service-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+                <div class="service-icon service-icon--teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                </div>
+                <h3>Apps Móviles</h3>
+                <p>Aplicaciones nativas y multiplataforma que conectan con tus usuarios donde estén.</p>
+            </div>
+            <div class="service-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+                <div class="service-icon service-icon--blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                </div>
+                <h3>Cloud & DevOps</h3>
+                <p>Infraestructura en la nube, CI/CD y arquitecturas serverless para máximo rendimiento.</p>
+            </div>
+            <div class="service-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+                <div class="service-icon service-icon--amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h3>Ciberseguridad</h3>
+                <p>Protege tu negocio con auditorías, pentesting y arquitecturas de seguridad robustas.</p>
+            </div>
+            <div class="service-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+                <div class="service-icon service-icon--gradient">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93L12 22"/><path d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.58 3.25 3.93"/><path d="M4.5 12.5C3 14 3 16.33 3 17c4 0 6-2 7-4"/><path d="M19.5 12.5C21 14 21 16.33 21 17c-4 0-6-2-7-4"/></svg>
+                </div>
+                <h3>Inteligencia Artificial</h3>
+                <p>Machine learning, procesamiento de datos y automatización inteligente para tu empresa.</p>
+            </div>
+            <div class="service-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+                <div class="service-icon service-icon--green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9m-9 9a9 9 0 0 1 9-9"/></svg>
+                </div>
+                <h3>Soporte IT</h3>
+                <p>Soporte técnico integral, mantenimiento preventivo y mesa de ayuda 24/7.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== POR QUÉ FAMXTECH ========== -->
+    <div class="divider"></div>
+    <section class="section" id="valores">
+        <span class="section-label">Nuestros valores</span>
+        <h2 class="section-title">Por Qué <span class="gradient-text">FAMXTECH</span></h2>
+        <p class="section-desc">No somos una corporación sin rostro. Somos un equipo santandereano que cree en hacer las cosas bien, con la convicción de que la tecnología debe servir a las personas, no al revés. Elegir FAMXTECH es elegir un socio que se juega el pellejo contigo.</p>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon value-icon--blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <div>
+                    <h3>Transparencia Total</h3>
+                    <p>Sin letra pequeña, sin sorpresas. Te contamos exactamente qué hacemos, cómo lo hacemos y cuánto cuesta. Acceso en tiempo real al avance de tu proyecto con reportes semanales y demos en vivo.</p>
+                </div>
+            </div>
+            <div class="value-card">
+                <div class="value-icon value-icon--teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div>
+                    <h3>Compromiso Real</h3>
+                    <p>No desaparecemos después de entregar. Nos quedamos, iteramos y mejoramos contigo. Tu proyecto es nuestro proyecto hasta que funcione al 100%. Garantía de soporte post-entrega incluida.</p>
+                </div>
+            </div>
+            <div class="value-card">
+                <div class="value-icon value-icon--amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div>
+                    <h3>Innovación Constante</h3>
+                    <p>Estamos obsesionados con aprender. Cada semana exploramos nuevas tecnologías y metodologías. No te vendemos la solución de ayer — te entregamos la tecnología de hoy con visión de mañana.</p>
+                </div>
+            </div>
+            <div class="value-card">
+                <div class="value-icon value-icon--green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <div>
+                    <h3>Familia de Verdad</h3>
+                    <p>Cada cliente tiene acceso directo a nuestro equipo por WhatsApp, comunicación constante y un trato cercano. No eres un ticket — eres familia. Así trabajamos los santandereanos.</p>
+                </div>
+            </div>
+            <div class="value-card">
+                <div class="value-icon value-icon--blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                    <h3>Calidad sin Excusas</h3>
+                    <p>Código limpio, documentado y mantenible. Usamos testing automatizado, revisiones de código y las mejores prácticas de la industria. Lo que entregamos funciona, punto.</p>
+                </div>
+            </div>
+            <div class="value-card">
+                <div class="value-icon value-icon--teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <div>
+                    <h3>Agilidad y Velocidad</h3>
+                    <p>Sprints cortos, entregas frecuentes y feedback continuo. No te hacemos esperar meses por un producto que no pediste. Ves resultados desde la primera semana.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proceso -->
+        <div class="process-section">
+            <span class="section-label">Cómo trabajamos</span>
+            <h3 class="tools-title">Nuestro <span class="gradient-text">Proceso</span></h3>
+            <p class="section-desc">Metodología clara y probada. Así llevamos tu idea de concepto a producto real sin dolores de cabeza.</p>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="process-number">01</div>
+                    <h4>Escuchamos</h4>
+                    <p>Nos sentamos contigo (virtual o presencial) a entender tu negocio, tus dolores y tus metas. Sin jerga técnica, puro español.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">02</div>
+                    <h4>Diseñamos</h4>
+                    <p>Creamos prototipos y wireframes que puedes tocar antes de escribir una línea de código. Tú apruebas, nosotros ejecutamos.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">03</div>
+                    <h4>Construimos</h4>
+                    <p>Desarrollo ágil con entregas semanales. Cada semana ves el avance, das feedback y ajustamos el rumbo juntos.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">04</div>
+                    <h4>Lanzamos y Acompañamos</h4>
+                    <p>Deployment, monitoreo, soporte post-lanzamiento. No te soltamos la mano. Tu éxito es nuestra mejor publicidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Herramientas -->
+        <div class="tools-section">
+            <span class="section-label">Nuestro Arsenal Tecnológico</span>
+            <h3 class="tools-title">Herramientas que <span class="gradient-text">Dominamos</span></h3>
+            <p class="section-desc">No improvisamos. Cada herramienta de nuestro stack ha sido seleccionada por rendimiento, escalabilidad y respaldo de la comunidad global.</p>
+
+            <h4 class="tools-category">Frontend & UI</h4>
+            <div class="tools-grid">
+                <div class="tool-card"><span class="tool-name">React</span><span class="tool-tag">UI Library</span></div>
+                <div class="tool-card"><span class="tool-name">Next.js</span><span class="tool-tag">Framework</span></div>
+                <div class="tool-card"><span class="tool-name">Vue.js</span><span class="tool-tag">Framework</span></div>
+                <div class="tool-card"><span class="tool-name">Angular</span><span class="tool-tag">Framework</span></div>
+                <div class="tool-card"><span class="tool-name">TypeScript</span><span class="tool-tag">Lenguaje</span></div>
+                <div class="tool-card"><span class="tool-name">Tailwind CSS</span><span class="tool-tag">Estilos</span></div>
+                <div class="tool-card"><span class="tool-name">GSAP</span><span class="tool-tag">Animación</span></div>
+                <div class="tool-card"><span class="tool-name">Three.js</span><span class="tool-tag">3D / WebGL</span></div>
+            </div>
+
+            <h4 class="tools-category">Backend & APIs</h4>
+            <div class="tools-grid">
+                <div class="tool-card"><span class="tool-name">Node.js</span><span class="tool-tag">Runtime</span></div>
+                <div class="tool-card"><span class="tool-name">Express</span><span class="tool-tag">Framework</span></div>
+                <div class="tool-card"><span class="tool-name">NestJS</span><span class="tool-tag">Framework</span></div>
+                <div class="tool-card"><span class="tool-name">Python</span><span class="tool-tag">Lenguaje</span></div>
+                <div class="tool-card"><span class="tool-name">Django</span><span class="tool-tag">Framework</span></div>
+                <div class="tool-card"><span class="tool-name">FastAPI</span><span class="tool-tag">API</span></div>
+                <div class="tool-card"><span class="tool-name">GraphQL</span><span class="tool-tag">API</span></div>
+                <div class="tool-card"><span class="tool-name">REST</span><span class="tool-tag">Arquitectura</span></div>
+            </div>
+
+            <h4 class="tools-category">Mobile</h4>
+            <div class="tools-grid">
+                <div class="tool-card"><span class="tool-name">Flutter</span><span class="tool-tag">Cross-platform</span></div>
+                <div class="tool-card"><span class="tool-name">React Native</span><span class="tool-tag">Cross-platform</span></div>
+                <div class="tool-card"><span class="tool-name">Swift</span><span class="tool-tag">iOS</span></div>
+                <div class="tool-card"><span class="tool-name">Kotlin</span><span class="tool-tag">Android</span></div>
+            </div>
+
+            <h4 class="tools-category">Bases de Datos</h4>
+            <div class="tools-grid">
+                <div class="tool-card"><span class="tool-name">PostgreSQL</span><span class="tool-tag">Relacional</span></div>
+                <div class="tool-card"><span class="tool-name">MongoDB</span><span class="tool-tag">NoSQL</span></div>
+                <div class="tool-card"><span class="tool-name">MySQL</span><span class="tool-tag">Relacional</span></div>
+                <div class="tool-card"><span class="tool-name">Redis</span><span class="tool-tag">Cache</span></div>
+                <div class="tool-card"><span class="tool-name">Firebase</span><span class="tool-tag">BaaS</span></div>
+                <div class="tool-card"><span class="tool-name">Supabase</span><span class="tool-tag">BaaS</span></div>
+                <div class="tool-card"><span class="tool-name">Prisma</span><span class="tool-tag">ORM</span></div>
+                <div class="tool-card"><span class="tool-name">Elasticsearch</span><span class="tool-tag">Búsqueda</span></div>
+            </div>
+
+            <h4 class="tools-category">Cloud & DevOps</h4>
+            <div class="tools-grid">
+                <div class="tool-card"><span class="tool-name">AWS</span><span class="tool-tag">Cloud</span></div>
+                <div class="tool-card"><span class="tool-name">Google Cloud</span><span class="tool-tag">Cloud</span></div>
+                <div class="tool-card"><span class="tool-name">Azure</span><span class="tool-tag">Cloud</span></div>
+                <div class="tool-card"><span class="tool-name">Vercel</span><span class="tool-tag">Deploy</span></div>
+                <div class="tool-card"><span class="tool-name">Docker</span><span class="tool-tag">Contenedores</span></div>
+                <div class="tool-card"><span class="tool-name">Kubernetes</span><span class="tool-tag">Orquestación</span></div>
+                <div class="tool-card"><span class="tool-name">GitHub Actions</span><span class="tool-tag">CI/CD</span></div>
+                <div class="tool-card"><span class="tool-name">Terraform</span><span class="tool-tag">IaC</span></div>
+            </div>
+
+            <h4 class="tools-category">IA & Data</h4>
+            <div class="tools-grid">
+                <div class="tool-card"><span class="tool-name">OpenAI API</span><span class="tool-tag">LLM</span></div>
+                <div class="tool-card"><span class="tool-name">LangChain</span><span class="tool-tag">Framework</span></div>
+                <div class="tool-card"><span class="tool-name">TensorFlow</span><span class="tool-tag">ML</span></div>
+                <div class="tool-card"><span class="tool-name">Pandas</span><span class="tool-tag">Data</span></div>
+            </div>
+
+            <h4 class="tools-category">Diseño & Herramientas</h4>
+            <div class="tools-grid">
+                <div class="tool-card"><span class="tool-name">Figma</span><span class="tool-tag">UI/UX</span></div>
+                <div class="tool-card"><span class="tool-name">Adobe Suite</span><span class="tool-tag">Diseño</span></div>
+                <div class="tool-card"><span class="tool-name">Git / GitHub</span><span class="tool-tag">Versionado</span></div>
+                <div class="tool-card"><span class="tool-name">Jira</span><span class="tool-tag">Gestión</span></div>
+                <div class="tool-card"><span class="tool-name">Notion</span><span class="tool-tag">Documentación</span></div>
+                <div class="tool-card"><span class="tool-name">Postman</span><span class="tool-tag">Testing API</span></div>
+                <div class="tool-card"><span class="tool-name">Jest / Vitest</span><span class="tool-tag">Testing</span></div>
+                <div class="tool-card"><span class="tool-name">Linux</span><span class="tool-tag">Servidores</span></div>
+            </div>
+        </div>
+
+        <div class="shimmer-container">
+            <h2 class="shimmer-text">Tecnología con alma santandereana</h2>
+        </div>
+    </section>
+
+    <!-- ========== CONTACTO ========== -->
+    <div class="divider"></div>
+    <section class="section" id="contacto">
+        <span class="section-label">Hablemos</span>
+        <h2 class="section-title">Empieza tu <span class="gradient-text">Proyecto</span></h2>
+        <p class="section-desc">Estamos listos para llevar tu idea al siguiente nivel. Contáctanos por el canal que prefieras.</p>
+
+        <div class="contact-grid">
+            <a href="https://wa.me/573105880616" target="_blank" rel="noopener" class="contact-card contact-card--whatsapp">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </div>
+                <div class="contact-info">
+                    <h3>WhatsApp</h3>
+                    <p>+57 310 588 0616</p>
+                    <span class="contact-badge">Respuesta rápida</span>
+                </div>
+                <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="mailto:contactenos@famxtech.com" class="contact-card contact-card--email">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
+                </div>
+                <div class="contact-info">
+                    <h3>Email</h3>
+                    <p>contactenos@famxtech.com</p>
+                </div>
+                <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="https://instagram.com/famxtech" target="_blank" rel="noopener" class="contact-card contact-card--instagram">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <div class="contact-info">
+                    <h3>Instagram</h3>
+                    <p>@famxtech</p>
+                </div>
+                <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="https://www.facebook.com/profile.php?id=61586907885164" target="_blank" rel="noopener" class="contact-card contact-card--facebook">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </div>
+                <div class="contact-info">
+                    <h3>Facebook</h3>
+                    <p>FAMXTECH S.A.S</p>
+                </div>
+                <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <svg class="footer-fox" width="48" height="48" viewBox="0 0 500 490" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="105,215 178,42 228,205" fill="#1D4ED8"/>
+                    <polygon points="138,200 178,72 210,200" fill="#3B82F6"/>
+                    <polygon points="395,215 322,42 272,205" fill="#1D4ED8"/>
+                    <polygon points="362,200 322,72 290,200" fill="#3B82F6"/>
+                    <polygon points="178,195 250,178 322,195 250,238" fill="#2563EB"/>
+                    <polygon points="105,215 178,195 250,238 145,282" fill="#1E6FD9"/>
+                    <polygon points="395,215 322,195 250,238 355,282" fill="#1E6FD9"/>
+                    <polygon points="145,282 250,238 218,340 100,312" fill="#2563EB"/>
+                    <polygon points="355,282 250,238 282,340 400,312" fill="#2563EB"/>
+                    <polygon points="100,312 218,340 250,435" fill="#0EA5E9"/>
+                    <polygon points="400,312 282,340 250,435" fill="#0EA5E9"/>
+                    <polygon points="218,340 250,435 282,340 250,308" fill="#38BDF8"/>
+                </svg>
+                <div class="footer-logo">FAM<span>X</span>TECH</div>
+                <p class="footer-tagline">Soluciones Tecnológicas</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://wa.me/573105880616" target="_blank" rel="noopener" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+                <a href="https://instagram.com/famxtech" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61586907885164" target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+            <p class="footer-copy">&copy; 2026 FAMXTECH S.A.S. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/573105880616" target="_blank" rel="noopener" class="whatsapp-float" id="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/fox-animation.js"></script>
+    <script src="js/scroll-animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
