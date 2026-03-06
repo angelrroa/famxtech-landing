@@ -1,0 +1,35 @@
+runtime: python312
+
+handlers:
+- url: /css/(.*\.css)
+  static_files: css/\1
+  upload: css/.*\.css
+  mime_type: text/css
+
+- url: /js/(.*\.js)
+  static_files: js/\1
+  upload: js/.*\.js
+  mime_type: application/javascript
+
+- url: /assets/(.*)
+  static_files: assets/\1
+  upload: assets/.*
+
+- url: /robots.txt
+  static_files: robots.txt
+  upload: robots.txt
+  mime_type: text/plain
+
+- url: /sitemap.xml
+  static_files: sitemap.xml
+  upload: sitemap.xml
+  mime_type: application/xml
+
+- url: /
+  static_files: index.html
+  upload: index.html
+  mime_type: text/html
+
+- url: /(.+)
+  static_files: \1
+  upload: .+
